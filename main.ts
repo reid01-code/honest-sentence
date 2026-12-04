@@ -16,6 +16,9 @@ function validate(line: string): void {
   if (/[\u0000-\u001f\u007f]/.test(line)) {
     throw new Error("entry must not contain control characters");
   }
+  if (/https?:\/\/|www\./.test(line)) {
+    throw new Error("entry must not contain links");
+  }
   if (line.includes("  ")) {
     throw new Error("entry must not contain double spaces");
   }
